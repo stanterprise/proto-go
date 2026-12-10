@@ -25,29 +25,31 @@ const (
 )
 
 type TestCaseRun struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                        // Unique identifier for the test result
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`                                                                                    // Name/title of the test case
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`                                                                      // Description of the test case
-	RunId         string                 `protobuf:"bytes,4,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`                                                                     // Identifier for the global test run this test belongs to
-	TestSuiteId   string                 `protobuf:"bytes,5,opt,name=test_suite_id,json=testSuiteId,proto3" json:"test_suite_id,omitempty"`                                                 // Reference to the test suite this test belongs to
-	Status        common.TestStatus      `protobuf:"varint,6,opt,name=status,proto3,enum=testsystem.v1.common.TestStatus" json:"status,omitempty"`                                          // Result status (e.g., "passed", "failed", "skipped")
-	StartTime     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`                                                         // Start time of the test execution
-	EndTime       *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`                                                               // End time of the test execution
-	Duration      *durationpb.Duration   `protobuf:"bytes,9,opt,name=duration,proto3" json:"duration,omitempty"`                                                                            // Duration of the test execution
-	Attachments   []*common.Attachment   `protobuf:"bytes,10,rep,name=attachments,proto3" json:"attachments,omitempty"`                                                                     // Attachments related to the test result
-	ErrorMessage  string                 `protobuf:"bytes,11,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                               // Error message if the test failed
-	StackTrace    string                 `protobuf:"bytes,12,opt,name=stack_trace,json=stackTrace,proto3" json:"stack_trace,omitempty"`                                                     // Stack trace if applicable
-	Errors        []string               `protobuf:"bytes,13,rep,name=errors,proto3" json:"errors,omitempty"`                                                                               // List of error messages if any
-	Metadata      map[string]string      `protobuf:"bytes,14,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // Additional metadata for the test result
-	Tags          []string               `protobuf:"bytes,15,rep,name=tags,proto3" json:"tags,omitempty"`                                                                                   // Tags associated with the test case
-	Location      string                 `protobuf:"bytes,16,opt,name=location,proto3" json:"location,omitempty"`                                                                           // Location in the code where the test is defined
-	RetryCount    int32                  `protobuf:"varint,17,opt,name=retry_count,json=retryCount,proto3" json:"retry_count,omitempty"`                                                    // Total number of retry attempts allowed for this test
-	RetryIndex    int32                  `protobuf:"varint,18,opt,name=retry_index,json=retryIndex,proto3" json:"retry_index,omitempty"`                                                    // Current retry attempt index (0 for first attempt)
-	Timeout       int32                  `protobuf:"varint,19,opt,name=timeout,proto3" json:"timeout,omitempty"`                                                                            // Timeout in milliseconds for this test
-	ExecutionId   string                 `protobuf:"bytes,20,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`                                                  // Identifier for the specific execution instance of this test case (useful for parallel runs)
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                                        // Unique identifier for the test result
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`                                                                                    // Name/title of the test case
+	Description    string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`                                                                      // Description of the test case
+	RunId          string                 `protobuf:"bytes,4,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`                                                                     // Identifier for the global test run this test belongs to
+	TestSuiteId    string                 `protobuf:"bytes,5,opt,name=test_suite_id,json=testSuiteId,proto3" json:"test_suite_id,omitempty"`                                                 // Reference to the test suite this test belongs to
+	Status         common.TestStatus      `protobuf:"varint,6,opt,name=status,proto3,enum=testsystem.v1.common.TestStatus" json:"status,omitempty"`                                          // Result status (e.g., "passed", "failed", "skipped")
+	StartTime      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`                                                         // Start time of the test execution
+	EndTime        *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`                                                               // End time of the test execution
+	Duration       *durationpb.Duration   `protobuf:"bytes,9,opt,name=duration,proto3" json:"duration,omitempty"`                                                                            // Duration of the test execution
+	Attachments    []*common.Attachment   `protobuf:"bytes,10,rep,name=attachments,proto3" json:"attachments,omitempty"`                                                                     // Attachments related to the test result
+	ErrorMessage   string                 `protobuf:"bytes,11,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`                                               // Error message if the test failed
+	StackTrace     string                 `protobuf:"bytes,12,opt,name=stack_trace,json=stackTrace,proto3" json:"stack_trace,omitempty"`                                                     // Stack trace if applicable
+	Errors         []string               `protobuf:"bytes,13,rep,name=errors,proto3" json:"errors,omitempty"`                                                                               // List of error messages if any
+	Metadata       map[string]string      `protobuf:"bytes,14,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // Additional metadata for the test result
+	Tags           []string               `protobuf:"bytes,15,rep,name=tags,proto3" json:"tags,omitempty"`                                                                                   // Tags associated with the test case
+	Location       string                 `protobuf:"bytes,16,opt,name=location,proto3" json:"location,omitempty"`                                                                           // Location in the code where the test is defined
+	RetryCount     int32                  `protobuf:"varint,17,opt,name=retry_count,json=retryCount,proto3" json:"retry_count,omitempty"`                                                    // Total number of retry attempts allowed for this test
+	RetryIndex     int32                  `protobuf:"varint,18,opt,name=retry_index,json=retryIndex,proto3" json:"retry_index,omitempty"`                                                    // Current retry attempt index (0 for first attempt)
+	Timeout        int32                  `protobuf:"varint,19,opt,name=timeout,proto3" json:"timeout,omitempty"`                                                                            // Timeout in milliseconds for this test
+	ExecutionId    string                 `protobuf:"bytes,20,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`                                                  // Identifier for the specific execution instance of this test case (useful for parallel runs)
+	ExpectedStatus *string                `protobuf:"bytes,21,opt,name=expected_status,json=expectedStatus,proto3,oneof" json:"expected_status,omitempty"`                                   // Framework-reported expected status for this attempt
+	Outcome        *string                `protobuf:"bytes,22,opt,name=outcome,proto3,oneof" json:"outcome,omitempty"`                                                                       // Framework-reported final outcome for the test (e.g., expected, unexpected, flaky, skipped)
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *TestCaseRun) Reset() {
@@ -216,6 +218,20 @@ func (x *TestCaseRun) GetTimeout() int32 {
 func (x *TestCaseRun) GetExecutionId() string {
 	if x != nil {
 		return x.ExecutionId
+	}
+	return ""
+}
+
+func (x *TestCaseRun) GetExpectedStatus() string {
+	if x != nil && x.ExpectedStatus != nil {
+		return *x.ExpectedStatus
+	}
+	return ""
+}
+
+func (x *TestCaseRun) GetOutcome() string {
+	if x != nil && x.Outcome != nil {
+		return *x.Outcome
 	}
 	return ""
 }
@@ -412,7 +428,7 @@ var File_testsystem_v1_entities_test_case_proto protoreflect.FileDescriptor
 
 const file_testsystem_v1_entities_test_case_proto_rawDesc = "" +
 	"\n" +
-	"&testsystem/v1/entities/test_case.proto\x12\x16testsystem.v1.entities\x1a!testsystem/v1/common/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/duration.proto\"\xce\x06\n" +
+	"&testsystem/v1/entities/test_case.proto\x12\x16testsystem.v1.entities\x1a!testsystem/v1/common/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/duration.proto\"\xbb\a\n" +
 	"\vTestCaseRun\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -438,10 +454,15 @@ const file_testsystem_v1_entities_test_case_proto_rawDesc = "" +
 	"\vretry_index\x18\x12 \x01(\x05R\n" +
 	"retryIndex\x12\x18\n" +
 	"\atimeout\x18\x13 \x01(\x05R\atimeout\x12!\n" +
-	"\fexecution_id\x18\x14 \x01(\tR\vexecutionId\x1a;\n" +
+	"\fexecution_id\x18\x14 \x01(\tR\vexecutionId\x12,\n" +
+	"\x0fexpected_status\x18\x15 \x01(\tH\x00R\x0eexpectedStatus\x88\x01\x01\x12\x1d\n" +
+	"\aoutcome\x18\x16 \x01(\tH\x01R\aoutcome\x88\x01\x01\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x89\x06\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x12\n" +
+	"\x10_expected_statusB\n" +
+	"\n" +
+	"\b_outcome\"\x89\x06\n" +
 	"\aStepRun\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
 	"\x06run_id\x18\x02 \x01(\tR\x05runId\x12 \n" +
@@ -518,6 +539,7 @@ func file_testsystem_v1_entities_test_case_proto_init() {
 	if File_testsystem_v1_entities_test_case_proto != nil {
 		return
 	}
+	file_testsystem_v1_entities_test_case_proto_msgTypes[0].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
