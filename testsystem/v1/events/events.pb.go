@@ -733,6 +733,7 @@ type ReportRunStartEventRequest struct {
 	Name          string                   `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
 	Metadata      map[string]string        `protobuf:"bytes,5,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	ExecutionId   string                   `protobuf:"bytes,6,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"` // Identifier for the specific execution instance of this run (useful for parallel runs)
+	StartTime     *timestamppb.Timestamp   `protobuf:"bytes,7,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`       // Reporter clock time when this run execution began
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -809,6 +810,13 @@ func (x *ReportRunStartEventRequest) GetExecutionId() string {
 	return ""
 }
 
+func (x *ReportRunStartEventRequest) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
 type TestRunEndEventRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RunId         string                 `protobuf:"bytes,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
@@ -817,6 +825,7 @@ type TestRunEndEventRequest struct {
 	Duration      *durationpb.Duration   `protobuf:"bytes,4,opt,name=duration,proto3" json:"duration,omitempty"`
 	Metadata      map[string]string      `protobuf:"bytes,5,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	ExecutionId   string                 `protobuf:"bytes,6,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"` // Identifier for the specific execution instance of this test run (useful for parallel runs)
+	EndTime       *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`             // Reporter clock time when this run execution ended
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -893,6 +902,13 @@ func (x *TestRunEndEventRequest) GetExecutionId() string {
 	return ""
 }
 
+func (x *TestRunEndEventRequest) GetEndTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndTime
+	}
+	return nil
+}
+
 var File_testsystem_v1_events_events_proto protoreflect.FileDescriptor
 
 const file_testsystem_v1_events_events_proto_rawDesc = "" +
@@ -952,7 +968,7 @@ const file_testsystem_v1_events_events_proto_rawDesc = "" +
 	"\x05suite\x18\x01 \x01(\v2$.testsystem.v1.entities.TestSuiteRunR\x05suite\"n\n" +
 	"\x15HeartbeatEventRequest\x12\x1b\n" +
 	"\tsource_id\x18\x01 \x01(\tR\bsourceId\x128\n" +
-	"\ttimestamp\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\"\xeb\x02\n" +
+	"\ttimestamp\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\"\xa6\x03\n" +
 	"\x1aReportRunStartEventRequest\x12\x15\n" +
 	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12E\n" +
 	"\vtest_suites\x18\x02 \x03(\v2$.testsystem.v1.entities.TestSuiteRunR\n" +
@@ -961,10 +977,12 @@ const file_testsystem_v1_events_events_proto_rawDesc = "" +
 	"totalTests\x12\x12\n" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12Z\n" +
 	"\bmetadata\x18\x05 \x03(\v2>.testsystem.v1.events.ReportRunStartEventRequest.MetadataEntryR\bmetadata\x12!\n" +
-	"\fexecution_id\x18\x06 \x01(\tR\vexecutionId\x1a;\n" +
+	"\fexecution_id\x18\x06 \x01(\tR\vexecutionId\x129\n" +
+	"\n" +
+	"start_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x9e\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd5\x03\n" +
 	"\x16TestRunEndEventRequest\x12\x15\n" +
 	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12C\n" +
 	"\ffinal_status\x18\x02 \x01(\x0e2 .testsystem.v1.common.TestStatusR\vfinalStatus\x129\n" +
@@ -972,7 +990,8 @@ const file_testsystem_v1_events_events_proto_rawDesc = "" +
 	"start_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x125\n" +
 	"\bduration\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\bduration\x12V\n" +
 	"\bmetadata\x18\x05 \x03(\v2:.testsystem.v1.events.TestRunEndEventRequest.MetadataEntryR\bmetadata\x12!\n" +
-	"\fexecution_id\x18\x06 \x01(\tR\vexecutionId\x1a;\n" +
+	"\fexecution_id\x18\x06 \x01(\tR\vexecutionId\x125\n" +
+	"\bend_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\aendTime\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B`\n" +
@@ -1031,15 +1050,17 @@ var file_testsystem_v1_events_events_proto_depIdxs = []int32{
 	17, // 12: testsystem.v1.events.HeartbeatEventRequest.timestamp:type_name -> google.protobuf.Timestamp
 	19, // 13: testsystem.v1.events.ReportRunStartEventRequest.test_suites:type_name -> testsystem.v1.entities.TestSuiteRun
 	13, // 14: testsystem.v1.events.ReportRunStartEventRequest.metadata:type_name -> testsystem.v1.events.ReportRunStartEventRequest.MetadataEntry
-	20, // 15: testsystem.v1.events.TestRunEndEventRequest.final_status:type_name -> testsystem.v1.common.TestStatus
-	17, // 16: testsystem.v1.events.TestRunEndEventRequest.start_time:type_name -> google.protobuf.Timestamp
-	21, // 17: testsystem.v1.events.TestRunEndEventRequest.duration:type_name -> google.protobuf.Duration
-	14, // 18: testsystem.v1.events.TestRunEndEventRequest.metadata:type_name -> testsystem.v1.events.TestRunEndEventRequest.MetadataEntry
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	17, // 15: testsystem.v1.events.ReportRunStartEventRequest.start_time:type_name -> google.protobuf.Timestamp
+	20, // 16: testsystem.v1.events.TestRunEndEventRequest.final_status:type_name -> testsystem.v1.common.TestStatus
+	17, // 17: testsystem.v1.events.TestRunEndEventRequest.start_time:type_name -> google.protobuf.Timestamp
+	21, // 18: testsystem.v1.events.TestRunEndEventRequest.duration:type_name -> google.protobuf.Duration
+	14, // 19: testsystem.v1.events.TestRunEndEventRequest.metadata:type_name -> testsystem.v1.events.TestRunEndEventRequest.MetadataEntry
+	17, // 20: testsystem.v1.events.TestRunEndEventRequest.end_time:type_name -> google.protobuf.Timestamp
+	21, // [21:21] is the sub-list for method output_type
+	21, // [21:21] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_testsystem_v1_events_events_proto_init() }
